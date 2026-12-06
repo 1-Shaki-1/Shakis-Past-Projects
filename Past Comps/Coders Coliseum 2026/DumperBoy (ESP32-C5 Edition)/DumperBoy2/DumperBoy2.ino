@@ -60,7 +60,7 @@ STATE state = START;
 // --- Objects & Globals ---
 MPU6050 mpu;
 Servo dumper;
-HardwareSerial Sensor(2);
+HardwareSerial Sensor(1);
 
 const int MAX_SAFE_SPEED = 230;
 int turnSpeed = 150;
@@ -68,10 +68,10 @@ int turnSpeedM = 150;
 long sensorDistance = 999;
 int minDist = 30;
 
-const int SONAR_RX = 9;
-const int SONAR_TX = 8;
+const int SONAR_RX = 18;
+const int SONAR_TX = 19;
 
-const int ONBOARD_LED = 2;
+const int ONBOARD_LED = 27;
 
 float currentError = 0.0;
 float gyroOffset = 0.0;
@@ -152,10 +152,7 @@ void setup() {
     Serial.println("\nWiFi Connection Failed! Proceeding with offline setup...");
   }
 
-  ESP32PWM::allocateTimer(0);
-  ESP32PWM::allocateTimer(1);
-  ESP32PWM::allocateTimer(2);
-  ESP32PWM::allocateTimer(3);
+
 
   // --- Web Server Routes ---
   server.on("/", handleRoot);
